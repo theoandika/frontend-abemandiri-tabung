@@ -142,9 +142,6 @@ export default function Page() {
     if (transactionType == 'refill') {
       setTubeStatus("empty")
       setIsTubaStatusDisabled(true)
-    } else if (transactionType == 'filled') {
-      setTubeStatus("filled")
-      setIsTubaStatusDisabled(true)
     } else if (transactionType == 'fixing') {
       setTubeStatus("broken")
       setIsTubaStatusDisabled(true)
@@ -282,21 +279,15 @@ export default function Page() {
                         disabled={isLoading}
                       />
                       <FormControlLabel
-                        value="filled"
-                        control={<Radio icon={<RadiobuttonSmallEmptyOutlined />} checkedIcon={<RadiobuttonSmallChecked />} />}
-                        label="Selesai Isi Ulang"
-                        disabled={isLoading}
-                      />
-                      <FormControlLabel
                         value="fixing"
                         control={<Radio icon={<RadiobuttonSmallEmptyOutlined />} checkedIcon={<RadiobuttonSmallChecked />} />}
                         label="Perbaikan"
                         disabled={isLoading}
                       />
                       <FormControlLabel
-                        value="fixed"
+                        value="in"
                         control={<Radio icon={<RadiobuttonSmallEmptyOutlined />} checkedIcon={<RadiobuttonSmallChecked />} />}
-                        label="Selesai Perbaikan"
+                        label="Masuk"
                         disabled={isLoading}
                       />
                     </RadioGroup>
