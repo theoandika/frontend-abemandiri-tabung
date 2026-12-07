@@ -41,7 +41,7 @@ interface DataType {
     name: string
   },
   date: string
-  transaction_type: "refill" | "filled" | "fixing" | "fixed"
+  transaction_type: "refill" | "fixing" | "in" | "out" | "retur"
   tube_status: "filled" | "empty" | "broken",
   note: string
   items: Item[],
@@ -147,9 +147,10 @@ export default function DetailSupplierTransaction({ data, onBack }: DialogProps)
               </Grid>
               <Grid size={{ xs: 6, md: 8}}>
                 {data?.transaction_type == 'refill' && 'Isi Ulang'}
-                {data?.transaction_type == 'filled' && 'Selesai Isi Ulang'}
                 {data?.transaction_type == 'fixing' && 'Perbaikan'}
-                {data?.transaction_type == 'fixed' && 'Selesai Perbaikan'}
+                {data?.transaction_type == 'in' && 'Masuk'}
+                {data?.transaction_type == 'out' && 'Keluar'}
+                {data?.transaction_type == 'retur' && 'Retur Ke Supplier'}
               </Grid>
               <Grid size={{ xs: 6, md: 4}}>
                 Kondisi :

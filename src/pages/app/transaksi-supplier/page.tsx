@@ -74,7 +74,7 @@ interface Row {
     name: string
   },
   date: string
-  transaction_type: "refill" | "filled" | "fixing" | "fixed"
+  transaction_type: "refill" | "fixing" | "in" | "out" | "retur"
   tube_status: "filled" | "empty" | "broken"
   note: string
   items: {
@@ -347,20 +347,23 @@ export default function Page() {
       type: "singleSelect",
       valueOptions: [
         { value: "refill", label: 'Isi Ulang' },
-        { value: "filled", label: 'Selesai Isi Ulang' },
         { value: "fixing", label: 'Perbaikan' },
-        { value: "fixed", label: 'Selesai Perbaikan' },
+        { value: "in", label: 'Masuk' },
+        { value: "out", label: 'Keluar' },
+        { value: "retur", label: 'Retur Ke Supplier' },
       ],
       valueFormatter: (value) => {
         switch (value) {
           case "refill":
             return "Isi Ulang";
-          case "filled":
-            return "Selesai Isi Ulang";
           case "fixing":
             return "Perbaikan";
-          case "fixed":
-            return "Selesai Perbaikan";
+          case "in":
+            return "Masuk";
+          case "out":
+            return "Keluar";
+          case "retur":
+            return "Retur Ke Supplier";
           default:
             return "";
         }
@@ -585,9 +588,10 @@ export default function Page() {
                     >
                       <MenuItem value="">Semua</MenuItem>
                       <MenuItem value="refill">Isi Ulang</MenuItem>
-                      <MenuItem value="filled">Selesai Isi Ulang</MenuItem>
                       <MenuItem value="fixing">Perbaikan</MenuItem>
-                      <MenuItem value="fixed">Selesai Perbaikan</MenuItem>
+                      <MenuItem value="in">Masuk</MenuItem>
+                      <MenuItem value="out">Keluar</MenuItem>
+                      <MenuItem value="retur">Retur Ke Supplier</MenuItem>
                     </Select>
                   </FormControl>
                 </Grid>
