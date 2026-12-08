@@ -225,10 +225,21 @@ export default function UbahTransaksiMember() {
                       clearIcon={<NiCross />}
                       value={member}
                       options={memberOptions}
+                      filterOptions={(options, state) => {
+                        if (state.inputValue.length > 2) {
+                          return options.filter((item) =>
+                            String(item.label).toLowerCase().includes(state.inputValue.toLowerCase())
+                          );
+                        }
+                        if (member) {
+                          return options.filter((item) => item.value === member.value);
+                        }
+                        return [];
+                      }}
                       getOptionKey={(option) => option.value}
                       onChange={(_, val) => setMember(val ?? null)}
                       renderInput={(params) => (
-                        <TextField {...params} variant="standard" className="outlined" placeholder="" />
+                        <TextField {...params} variant="standard" className="outlined" placeholder="Cari minimal 3 karakter" />
                       )}
                       slotProps={{
                         popper: { className: "outlined" },
