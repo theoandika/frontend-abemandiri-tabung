@@ -365,9 +365,20 @@ export default function UpdateDraft({ data, onBack }: Props) {
                       value={member}
                       options={memberOptions}
                       getOptionKey={(option) => option.value}
+                      filterOptions={(options, state) => {
+                        if (state.inputValue.length > 2) {
+                          return options.filter((item) =>
+                            String(item.label).toLowerCase().includes(state.inputValue.toLowerCase())
+                          );
+                        }
+                        if (member) {
+                          return options.filter((item) => item.value === member.value);
+                        }
+                        return [];
+                      }}
                       onChange={(_, val) => setMember(val ?? null)}
                       renderInput={(params) => (
-                        <TextField {...params} variant="standard" className="outlined" placeholder="" />
+                        <TextField {...params} variant="standard" className="outlined" placeholder="Cari minimal 3 karakter" />
                       )}
                       slotProps={{
                         popper: { className: "outlined" },
