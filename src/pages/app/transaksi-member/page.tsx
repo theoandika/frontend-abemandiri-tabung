@@ -61,6 +61,7 @@ import NiChevronRightSmall from "@/icons/nexture/ni-chevron-right-small";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import NiCalendar from "@/icons/nexture/ni-calendar";
+import NiPen from "@/icons/nexture/ni-pen";
 
 interface Row {
   id: string
@@ -430,8 +431,15 @@ export default function Page() {
           onClick={() => doOpenDetail(params.row)}
           showInMenu
         />,
-        checkPermission([], ['delete-transaction']) ? <GridActionsCellItem
+        checkPermission([], ['update-transaction']) ? <GridActionsCellItem
           key={1}
+          icon={<NiPen size="medium" />}
+          label="Ubah"
+          onClick={() => navigate(`/ubah-transaksi/${params.row.id}`)}
+          showInMenu
+        /> : <></>,
+        checkPermission([], ['delete-transaction']) ? <GridActionsCellItem
+          key={2}
           icon={<NiCrossSquare size="medium" />}
           label="Hapus"
           onClick={() => doDelete(params.row.id)}
@@ -441,7 +449,7 @@ export default function Page() {
     },
   ];
 
-  if (openDetail && activeData) return <DetailMemberTransaction data={activeData} onBack={doBack} />
+  if (openDetail && activeData) return <DetailMemberTransaction data={activeData} onBack={doBack} onRefresh={getRows} />
 
   return (
     <Grid container spacing={5}>
