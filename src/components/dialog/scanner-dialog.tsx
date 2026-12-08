@@ -56,6 +56,20 @@ export default function ScannerDialog({
   const [tubeNumbers, setTubeNumbers] = useState<{ number: string, barcode: string }[]>([]);
   const [tubeNumber, setTubeNumber] = useState<{ number: string, barcode: string } | null>(null);
 
+  const highlightCodeOnCanvas = (detectedCodes: any, ctx: any) => {
+    detectedCodes.forEach((detectedCode: any) => {
+      const { boundingBox } = detectedCode;
+      ctx.strokeStyle = '#FF0000';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(
+        boundingBox.x,
+        boundingBox.y,
+        boundingBox.width,
+        boundingBox.height
+      );
+    });
+  };
+
   const setScanResultFromLocal = (result: IDetectedBarcode[]) => {
     setLocalScanResult(result);
     if (result && result.length > 0) {
@@ -137,6 +151,7 @@ export default function ScannerDialog({
                     torch: true,
                     zoom: true,
                     finder: true,
+                    tracker: highlightCodeOnCanvas,
                   }}
                   sound={true}
                 />
