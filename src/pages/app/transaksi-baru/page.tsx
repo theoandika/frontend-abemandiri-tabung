@@ -526,7 +526,7 @@ export default function Page() {
                 )}
                 {errors != undefined && errors['barcodes'] && <FormLabel component="label" className="text-error! text-sm!">{errors['barcodes'][0]}</FormLabel>}
               </Box>
-              <Box className="w-full flex justify-between">
+              <Box className="w-full flex justify-end">
                 <Button
                   size="large"
                   startIcon={<NiFloppyDisk />}
