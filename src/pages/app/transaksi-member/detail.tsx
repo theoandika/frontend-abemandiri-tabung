@@ -339,15 +339,17 @@ export default function DetailMemberTransaction({ data, onBack, onRefresh }: Dia
                   onClick={() => setOpenAdd(false)}
                 >Tutup</Button>
               )}
-              <Button
-                size="small"
-                startIcon={<NiPen />}
-                loading={isLoading}
-                loadingPosition="start"
-                variant="pastel"
-                color="info"
-                onClick={() => navigate(`/ubah-transaksi/${detailData?.id}`)}
-              >Ubah</Button>
+              {checkPermission([], ['update-transaction']) && (
+                <Button
+                  size="small"
+                  startIcon={<NiPen />}
+                  loading={isLoading}
+                  loadingPosition="start"
+                  variant="pastel"
+                  color="info"
+                  onClick={() => navigate(`/ubah-transaksi/${detailData?.id}`)}
+                >Ubah</Button>
+              )}
             </Box>
           </CardContent>
         </Card>
