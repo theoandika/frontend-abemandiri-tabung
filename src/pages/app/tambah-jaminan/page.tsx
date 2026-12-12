@@ -589,135 +589,134 @@ export default function Page() {
                   onClick={add}
                 />
               </Box>
-                <Grid container columnSpacing={4}>
-                  {collateralItems.map((item, index) => (
-                    <Grid size={12} container className="border rounded p-2 border-grey-300 mb-2">
-                      <Grid size={{ xs: 12, md: 4 }}>
-                        <FormControl fullWidth>
-                          <FormLabel component="label">Isi *</FormLabel>
-                          <Autocomplete
-                            size="small"
-                            popupIcon={<NiChevronDownSmall />}
-                            clearIcon={<NiCross />}
-                            value={item.tube_content_type}
-                            options={contentTypeOptions}
-                            getOptionKey={(option) => option.value}
-                            onChange={(_, val) => {
-                              let dataToSave = collateralItems.findIndex(el => el.id === item.id)
-                              let old = [...collateralItems]
-                              let change = {...old[dataToSave]}
-                              change.tube_content_type = contentTypeOptions.find(el => el.value === val?.value)
-                              old[dataToSave] = change
-                              setCollateralItems(old)
-                            }}
-                            renderInput={(params) => (
-                              <TextField {...params} variant="standard" className="outlined" placeholder="" />
-                            )}
-                            slotProps={{
-                              popper: { className: "outlined" },
-                              chip: {
-                                variant: "filled",
-                                size: "small",
-                              },
-                            }}
-                            disabled={isLoading}
-                          />
-                          {errors != undefined && errors[`items.${index}.tube_content_type`] && <FormLabel component="label" className="text-error! mt-0.25 text-sm!">{errors[`items.${index}.tube_content_type`][0]}</FormLabel>}
-                        </FormControl>
-                      </Grid>
-                      <Grid size={{ xs: 12, md: 4 }}>
-                        <FormControl className="outlined" variant="standard" size="small" fullWidth>
-                          <FormLabel component="label">Kondisi Klep</FormLabel>
-                          <Input
-                            value={item.klep_condition}
-                            placeholder=""
-                            onChange={(e) => {
-                              let dataToSave = collateralItems.findIndex(el => el.id == item.id)
-                              let old = [...collateralItems]
-                              let change = {...old[dataToSave]}
-                              change.klep_condition = e.target.value
-                              old[dataToSave] = change
-                              setCollateralItems(old)
-                            }}
-                            disabled={isLoading}
-                          />
-                          {errors != undefined && errors[`items.${index}.klep_condition`] && <FormLabel component="label" className="text-error! mt-0.25 text-sm!">{errors[`items.${index}.klep_condition`][0]}</FormLabel>}
-                        </FormControl>
-                      </Grid>
-                      <Grid size={{ xs: 12, md: 4 }}>
-                        <FormControl className="outlined" variant="standard" size="small" fullWidth>
-                          <FormLabel component="label">Tutup Tabung</FormLabel>
-                          <Input
-                            value={item.tube_cap}
-                            placeholder=""
-                            onChange={(e) => {
-                              let dataToSave = collateralItems.findIndex(el => el.id == item.id)
-                              let old = [...collateralItems]
-                              let change = {...old[dataToSave]}
-                              change.tube_cap = e.target.value
-                              old[dataToSave] = change
-                              setCollateralItems(old)
-                            }}
-                            disabled={isLoading}
-                          />
-                          {errors != undefined && errors[`items.${index}.tube_cap`] && <FormLabel component="label" className="text-error! mt-0.25 text-sm!">{errors[`items.${index}.tube_cap`][0]}</FormLabel>}
-                        </FormControl>
-                      </Grid>
-                      <Grid size={{ xs: 12, md: 4 }}>
-                        <FormControl className="outlined" variant="standard" size="small" fullWidth>
-                          <FormLabel component="label">Qty</FormLabel>
-                          <Input
-                            value={item.tube_quantity}
-                            placeholder=""
-                            onChange={(e) => {
-                              let dataToSave = collateralItems.findIndex(el => el.id == item.id)
-                              let old = [...collateralItems]
-                              let change = {...old[dataToSave]}
-                              change.tube_quantity = e.target.value
-                              old[dataToSave] = change
-                              setCollateralItems(old)
-                            }}
-                            disabled={isLoading}
-                          />
-                          {errors != undefined && errors[`items.${index}.tube_quantity`] && <FormLabel component="label" className="text-error! mt-0.25 text-sm!">{errors[`items.${index}.tube_quantity`][0]}</FormLabel>}
-                        </FormControl>
-                      </Grid>
-                      <Grid size={{ xs: 12, md: 4 }}>
-                        <FormControl className="outlined" variant="standard" size="small" fullWidth>
-                          <FormLabel component="label">Jaminan</FormLabel>
-                          <Input
-                            value={item.nominal}
-                            placeholder=""
-                            onChange={(e) => {
-                              let dataToSave = collateralItems.findIndex(el => el.id == item.id)
-                              let old = [...collateralItems]
-                              let change = {...old[dataToSave]}
-                              change.nominal = e.target.value
-                              old[dataToSave] = change
-                              setCollateralItems(old)
-                            }}
-                            disabled={isLoading}
-                          />
-                          {errors != undefined && errors[`items.${index}.nominal`] && <FormLabel component="label" className="text-error! mt-0.25 text-sm!">{errors[`items.${index}.nominal`][0]}</FormLabel>}
-                        </FormControl>
-                      </Grid>
-                      {collateralItems.length > 1 && (
-                        <Grid size={{ xs: 12, md: 4 }} className="flex items-center justify-end">
-                          <Button
-                            className="icon-only surface-standard flex-none"
-                            size="medium"
-                            color="error"
-                            variant="surface"
-                            startIcon={<NiBinEmpty size={"medium"} />}
-                            onClick={() => remove(item.id)}
-                          />
-                        </Grid>
-                      )}
+              <Grid container columnSpacing={4}>
+                {collateralItems.map((item, index) => (
+                  <Grid size={12} container className="border rounded p-2 border-grey-300 mb-2">
+                    <Grid size={{ xs: 12, md: 4 }}>
+                      <FormControl fullWidth>
+                        <FormLabel component="label">Isi *</FormLabel>
+                        <Autocomplete
+                          size="small"
+                          popupIcon={<NiChevronDownSmall />}
+                          clearIcon={<NiCross />}
+                          value={item.tube_content_type}
+                          options={contentTypeOptions}
+                          getOptionKey={(option) => option.value}
+                          onChange={(_, val) => {
+                            let dataToSave = collateralItems.findIndex(el => el.id === item.id)
+                            let old = [...collateralItems]
+                            let change = {...old[dataToSave]}
+                            change.tube_content_type = contentTypeOptions.find(el => el.value === val?.value)
+                            old[dataToSave] = change
+                            setCollateralItems(old)
+                          }}
+                          renderInput={(params) => (
+                            <TextField {...params} variant="standard" className="outlined" placeholder="" />
+                          )}
+                          slotProps={{
+                            popper: { className: "outlined" },
+                            chip: {
+                              variant: "filled",
+                              size: "small",
+                            },
+                          }}
+                          disabled={isLoading}
+                        />
+                        {errors != undefined && errors[`items.${index}.tube_content_type`] && <FormLabel component="label" className="text-error! mt-0.25 text-sm!">{errors[`items.${index}.tube_content_type`][0]}</FormLabel>}
+                      </FormControl>
                     </Grid>
-                  ))}
-                </Grid>
-
-              <Box className="w-full flex justify-end">
+                    <Grid size={{ xs: 12, md: 4 }}>
+                      <FormControl className="outlined" variant="standard" size="small" fullWidth>
+                        <FormLabel component="label">Kondisi Klep</FormLabel>
+                        <Input
+                          value={item.klep_condition}
+                          placeholder=""
+                          onChange={(e) => {
+                            let dataToSave = collateralItems.findIndex(el => el.id == item.id)
+                            let old = [...collateralItems]
+                            let change = {...old[dataToSave]}
+                            change.klep_condition = e.target.value
+                            old[dataToSave] = change
+                            setCollateralItems(old)
+                          }}
+                          disabled={isLoading}
+                        />
+                        {errors != undefined && errors[`items.${index}.klep_condition`] && <FormLabel component="label" className="text-error! mt-0.25 text-sm!">{errors[`items.${index}.klep_condition`][0]}</FormLabel>}
+                      </FormControl>
+                    </Grid>
+                    <Grid size={{ xs: 12, md: 4 }}>
+                      <FormControl className="outlined" variant="standard" size="small" fullWidth>
+                        <FormLabel component="label">Tutup Tabung</FormLabel>
+                        <Input
+                          value={item.tube_cap}
+                          placeholder=""
+                          onChange={(e) => {
+                            let dataToSave = collateralItems.findIndex(el => el.id == item.id)
+                            let old = [...collateralItems]
+                            let change = {...old[dataToSave]}
+                            change.tube_cap = e.target.value
+                            old[dataToSave] = change
+                            setCollateralItems(old)
+                          }}
+                          disabled={isLoading}
+                        />
+                        {errors != undefined && errors[`items.${index}.tube_cap`] && <FormLabel component="label" className="text-error! mt-0.25 text-sm!">{errors[`items.${index}.tube_cap`][0]}</FormLabel>}
+                      </FormControl>
+                    </Grid>
+                    <Grid size={{ xs: 12, md: 4 }}>
+                      <FormControl className="outlined" variant="standard" size="small" fullWidth>
+                        <FormLabel component="label">Qty</FormLabel>
+                        <Input
+                          value={item.tube_quantity}
+                          placeholder=""
+                          onChange={(e) => {
+                            let dataToSave = collateralItems.findIndex(el => el.id == item.id)
+                            let old = [...collateralItems]
+                            let change = {...old[dataToSave]}
+                            change.tube_quantity = e.target.value
+                            old[dataToSave] = change
+                            setCollateralItems(old)
+                          }}
+                          disabled={isLoading}
+                        />
+                        {errors != undefined && errors[`items.${index}.tube_quantity`] && <FormLabel component="label" className="text-error! mt-0.25 text-sm!">{errors[`items.${index}.tube_quantity`][0]}</FormLabel>}
+                      </FormControl>
+                    </Grid>
+                    <Grid size={{ xs: 12, md: 4 }}>
+                      <FormControl className="outlined" variant="standard" size="small" fullWidth>
+                        <FormLabel component="label">Jaminan</FormLabel>
+                        <Input
+                          value={item.nominal}
+                          placeholder=""
+                          onChange={(e) => {
+                            let dataToSave = collateralItems.findIndex(el => el.id == item.id)
+                            let old = [...collateralItems]
+                            let change = {...old[dataToSave]}
+                            change.nominal = e.target.value
+                            old[dataToSave] = change
+                            setCollateralItems(old)
+                          }}
+                          disabled={isLoading}
+                        />
+                        {errors != undefined && errors[`items.${index}.nominal`] && <FormLabel component="label" className="text-error! mt-0.25 text-sm!">{errors[`items.${index}.nominal`][0]}</FormLabel>}
+                      </FormControl>
+                    </Grid>
+                    {collateralItems.length > 1 && (
+                      <Grid size={{ xs: 12, md: 4 }} className="flex items-center justify-end">
+                        <Button
+                          className="icon-only surface-standard flex-none"
+                          size="medium"
+                          color="error"
+                          variant="surface"
+                          startIcon={<NiBinEmpty size={"medium"} />}
+                          onClick={() => remove(item.id)}
+                        />
+                      </Grid>
+                    )}
+                  </Grid>
+                ))}
+              </Grid>
+              <Box className="w-full flex justify-end mt-2">
                 <Button
                   size="large"
                   startIcon={<NiFloppyDisk />}

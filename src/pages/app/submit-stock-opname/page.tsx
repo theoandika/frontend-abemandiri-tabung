@@ -153,7 +153,7 @@ export default function DetailMemberTransaction() {
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12, md: 6 }}>
-                <FormControl fullWidth size="small" variant="standard" className="outlined mb-0">
+                <FormControl fullWidth size="small" variant="standard" className="outlined">
                   <FormLabel component="label">Cabang *</FormLabel>
                   <Select
                     value={site}
@@ -171,7 +171,7 @@ export default function DetailMemberTransaction() {
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12, md: 6 }}>
-                <FormControl fullWidth size="small" variant="standard" className="outlined mb-0">
+                <FormControl fullWidth size="small" variant="standard" className="outlined">
                   <FormLabel component="label">Isi Tabung *</FormLabel>
                   <Select
                     value={contentType}
@@ -196,7 +196,7 @@ export default function DetailMemberTransaction() {
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12, md: 6 }}>
-                <FormControl fullWidth size="small" variant="standard" className="outlined mb-0">
+                <FormControl fullWidth size="small" variant="standard" className="outlined">
                   <FormLabel component="label">Kondisi Tabung *</FormLabel>
                   <Select
                     value={tubeStatus}

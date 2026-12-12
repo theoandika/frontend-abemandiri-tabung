@@ -472,9 +472,12 @@ export default function Page() {
 
               <Box className="flex flex-col border border-grey-100 p-4 rounded-md my-4">
                 <Box>
-                  <Box className="flex justify-between items-center">
-                    <Typography variant="h5">Hasil Scan</Typography>
-                    <Box className="flex items-center gap-1">
+                  <Box className="flex flex-col justify-start gap-2 sm:gap-0 sm:flex-row sm:justify-between sm:items-center">
+                    <Box className="flex gap-2 justify-between items-center sm:justify-start">
+                      <Typography variant="h5">Hasil Scan</Typography>
+                      <Chip label={`${barcodes.length} item`} />
+                    </Box>
+                    <Box className="flex items-center justify-between gap-1">
                       <FormControl className="outlined mb-0" variant="standard" size="small">
                         <Input
                           value={manualBarcode}
@@ -521,9 +524,9 @@ export default function Page() {
                     })}
                   </Grid>
                 )}
-              {errors != undefined && errors['barcodes'] && <FormLabel component="label" className="text-error! text-sm!">{errors['barcodes'][0]}</FormLabel>}
+                {errors != undefined && errors['barcodes'] && <FormLabel component="label" className="text-error! text-sm!">{errors['barcodes'][0]}</FormLabel>}
               </Box>
-              <Box className="w-full flex justify-end">
+              <Box className="w-full flex justify-between">
                 <Button
                   size="large"
                   startIcon={<NiFloppyDisk />}

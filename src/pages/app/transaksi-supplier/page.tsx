@@ -493,8 +493,8 @@ export default function Page() {
         <Grid size={12}>
           <Card>
             <CardContent>
-              <Grid container spacing={5} className="w-full" size={12}>
-                <Grid size={{xs: 1, md: 2, lg:3}}>
+              <Grid container spacing={2} className="w-full" size={12}>
+                <Grid size={{xs: 6, md: 4, lg:3}}>
                   <FormControl className="outlined mb-0" variant="standard" size="small" fullWidth>
                     <FormLabel component="label">Cari</FormLabel>
                       <Input
@@ -505,8 +505,8 @@ export default function Page() {
                       />
                     </FormControl>
                 </Grid>
-                <Grid size={{ xs: 1, md: 2, lg:3 }}>
-                  <FormControl variant="standard" fullWidth className="outlined">
+                <Grid size={{xs: 6, md: 4, lg:3}}>
+                  <FormControl variant="standard" fullWidth className="outlined mb-0">
                     <FormLabel component="label">Tanggal</FormLabel>
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
                       <DatePicker
@@ -541,7 +541,7 @@ export default function Page() {
                     </LocalizationProvider>
                   </FormControl>
                 </Grid>
-                <Grid size={{ xs: 1, md: 2, lg:3 }}>
+                <Grid size={{xs: 6, md: 4, lg:3}}>
                   <FormControl fullWidth size="small" variant="standard" className="outlined mb-0">
                     <FormLabel component="label">Cabang</FormLabel>
                     <Select
@@ -558,8 +558,8 @@ export default function Page() {
                     </Select>
                   </FormControl>
                 </Grid>
-                <Grid size={{ xs: 1, md: 2, lg:3 }}>
-                  <FormControl fullWidth>
+                <Grid size={{xs: 6, md: 4, lg:3}}>
+                  <FormControl fullWidth size="small" variant="standard" className="outlined mb-0">
                     <FormLabel component="label">Supplier</FormLabel>
                     <Autocomplete
                       size="small"
@@ -584,7 +584,7 @@ export default function Page() {
                     />
                   </FormControl>
                 </Grid>
-                <Grid size={{ xs: 1, md: 2, lg:3 }}>
+                <Grid size={{xs: 6, md: 4, lg:3}}>
                   <FormControl fullWidth size="small" variant="standard" className="outlined mb-0">
                     <FormLabel component="label">Isi Ulang/Perbaikan</FormLabel>
                     <Select
@@ -603,7 +603,7 @@ export default function Page() {
                     </Select>
                   </FormControl>
                 </Grid>
-                <Grid size={{ xs: 1, md: 2, lg:3 }}>
+                <Grid size={{xs: 6, md: 4, lg:3}}>
                   <FormControl fullWidth size="small" variant="standard" className="outlined mb-0">
                     <FormLabel component="label">Kondisi</FormLabel>
                     <Select
@@ -620,7 +620,7 @@ export default function Page() {
                     </Select>
                   </FormControl>
                 </Grid>
-                <Grid size={{ xs: 1, md: 2, lg:3 }} className="flex items-end">
+                <Grid size={12} className="flex justify-end mt-2">
                   <Button
                     size="small"
                     startIcon={<NiSearch />}
