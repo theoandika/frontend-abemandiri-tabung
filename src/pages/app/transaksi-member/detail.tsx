@@ -359,38 +359,36 @@ export default function DetailMemberTransaction({ data, onBack, onRefresh }: Dia
           <Card>
             <CardContent>
               <Box className="flex flex-col rounded-md">
-                <Box>
-                  <Box className="flex justify-between items-center">
-                    <Typography variant="h5">Tambah Item</Typography>
-                    <Box className="flex items-center gap-1">
-                      <FormControl className="outlined mb-0" variant="standard" size="small">
-                        <Input
-                          value={manualBarcode}
-                          placeholder="Barcode"
-                          onChange={(e) => setManualBarcode(e.target.value)}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter') {
-                              if (manualBarcode != "" && manualBarcode != undefined) {
-                                if (!checkBarcodeExists(manualBarcode)) {
-                                  setBarcodes(prev => [...prev, { id: crypto.randomUUID().toString(), value: manualBarcode }])
-                                }
-                                setManualBarcode("")
+                <Box className="flex flex-col justify-start gap-2 sm:gap-0 sm:flex-row sm:justify-between sm:items-center">
+                  <Typography variant="h5">Tambah Item</Typography>
+                  <Box className="flex items-center justify-between gap-1">
+                    <FormControl className="outlined mb-0" variant="standard" size="small">
+                      <Input
+                        value={manualBarcode}
+                        placeholder="Barcode"
+                        onChange={(e) => setManualBarcode(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            if (manualBarcode != "" && manualBarcode != undefined) {
+                              if (!checkBarcodeExists(manualBarcode)) {
+                                setBarcodes(prev => [...prev, { id: crypto.randomUUID().toString(), value: manualBarcode }])
                               }
+                              setManualBarcode("")
                             }
-                          }}
-                          disabled={isLoading}
-                        />
-                      </FormControl>
-                      <Button
-                        className="icon-only"
-                        size="large"
-                        color="primary"
-                        variant="contained"
-                        onClick={() => setScanPaused(!scanPaused)}
-                        startIcon={<NiCamera size={"large"} />}
+                          }
+                        }}
                         disabled={isLoading}
                       />
-                    </Box>
+                    </FormControl>
+                    <Button
+                      className="icon-only"
+                      size="large"
+                      color="primary"
+                      variant="contained"
+                      onClick={() => setScanPaused(!scanPaused)}
+                      startIcon={<NiCamera size={"large"} />}
+                      disabled={isLoading}
+                    />
                   </Box>
                 </Box>
                 {barcodes.length > 0 && (
@@ -411,7 +409,8 @@ export default function DetailMemberTransaction({ data, onBack, onRefresh }: Dia
                 )}
               </Box>
             </CardContent>
-            <CardActions>
+            <CardActions className="justify-between">
+              <Chip label={`Total: ${barcodes.length} item`} />
               <Button
                 size="small"
                 startIcon={<NiFloppyDisk />}
