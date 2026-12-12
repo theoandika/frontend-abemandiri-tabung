@@ -316,30 +316,30 @@ export default function DetailMemberTransaction({ data, onBack, onRefresh }: Dia
                 ) : <Chip label="Tidak ada" variant="filled" color="grey" />}
               </Grid> */}
             </Grid>
-            <Box className="flex gap-1 mt-4">
-              {!openAdd && (
-                <Button
-                  size="small"
-                  startIcon={<NiPlus />}
-                  loading={isLoading}
-                  loadingPosition="start"
-                  variant="pastel"
-                  color="primary"
-                  onClick={() => setOpenAdd(true)}
-                >Tambah Item</Button>
-              )}
-              {openAdd && (
-                <Button
-                  size="small"
-                  startIcon={<NiCross />}
-                  loading={isLoading}
-                  loadingPosition="start"
-                  variant="pastel"
-                  color="warning"
-                  onClick={() => setOpenAdd(false)}
-                >Tutup</Button>
-              )}
-              {checkPermission([], ['update-transaction']) && (
+            {checkPermission([], ['update-transaction']) && (
+              <Box className="flex gap-1 mt-4">
+                {!openAdd && (
+                  <Button
+                    size="small"
+                    startIcon={<NiPlus />}
+                    loading={isLoading}
+                    loadingPosition="start"
+                    variant="pastel"
+                    color="primary"
+                    onClick={() => setOpenAdd(true)}
+                  >Tambah Item</Button>
+                )}
+                {openAdd && (
+                  <Button
+                    size="small"
+                    startIcon={<NiCross />}
+                    loading={isLoading}
+                    loadingPosition="start"
+                    variant="pastel"
+                    color="warning"
+                    onClick={() => setOpenAdd(false)}
+                  >Tutup</Button>
+                )}
                 <Button
                   size="small"
                   startIcon={<NiPen />}
@@ -349,8 +349,8 @@ export default function DetailMemberTransaction({ data, onBack, onRefresh }: Dia
                   color="info"
                   onClick={() => navigate(`/ubah-transaksi/${detailData?.id}`)}
                 >Ubah</Button>
-              )}
-            </Box>
+              </Box>
+            )}
           </CardContent>
         </Card>
       </Grid>
