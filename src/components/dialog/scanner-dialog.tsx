@@ -103,7 +103,7 @@ export default function ScannerDialog({
   }, [tabAdd]);
 
   return (
-    <Dialog fullScreen={fullScreenResponsive} open={!scanPaused} onClose={() => setScanPaused(true)}>
+    <Dialog fullWidth fullScreen={fullScreenResponsive} open={!scanPaused} onClose={() => setScanPaused(true)}>
       <DialogTitle>Masukkan Tabung</DialogTitle>
       <DialogContent>
         <Box>
