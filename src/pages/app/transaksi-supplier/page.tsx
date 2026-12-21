@@ -94,7 +94,8 @@ interface Row {
 interface FilterDataType {
   search:  string
   paginate: number
-  date: Dayjs | null
+  date_start: Dayjs | null
+  date_end: Dayjs | null
   site: string
   refill_or_fix: string
   condition: string
@@ -153,7 +154,8 @@ export default function Page() {
   const [filter, setFilter] = useState<FilterDataType>({
     search: "",
     paginate: 10,
-    date: null,
+    date_start: null,
+    date_end: null,
     site: "",
     refill_or_fix: "",
     condition: "",
@@ -169,7 +171,8 @@ export default function Page() {
     setIsLoading(true)
     axios.post(ApiEndpoint.SUPPLIER_TRANSACTION_INDEX, {
       ...filter,
-      date: filter.date?.format("YYYY-MM-DD"),
+      date_start: filter.date_start?.format("YYYY-MM-DD"),
+      date_end: filter.date_end?.format("YYYY-MM-DD"),
       supplier: supplierFilterValue?.value,
       page: page ?? filter.page,
       paginate: paginate ?? filter.paginate
@@ -246,7 +249,8 @@ export default function Page() {
     setIsLoadingDownload(true)
     axios.post(ApiEndpoint.SUPPLIER_TRANSACTION_EXPORT, {
       ...filter,
-      date: filter.date?.format("YYYY-MM-DD"),
+      date_start: filter.date_start?.format("YYYY-MM-DD"),
+      date_end: filter.date_end?.format("YYYY-MM-DD"),
       supplier: supplierFilterValue?.value,
       page: filter.page,
       paginate: filter?.paginate
@@ -505,41 +509,78 @@ export default function Page() {
                       />
                     </FormControl>
                 </Grid>
-                <Grid size={{xs: 6, md: 4, lg:3}}>
-                  <FormControl variant="standard" fullWidth className="outlined mb-0">
-                    <FormLabel component="label">Tanggal</FormLabel>
-                    <LocalizationProvider dateAdapter={AdapterDayjs}>
-                      <DatePicker
-                        disabled={isLoading}
-                        value={filter.date}
-                        format="YYYY-MM-DD"
-                        className="mb-0"
-                        onChange={(value) => value !== null && setFilter(prev => ({...prev, date: value}))}
-                        slots={{
-                          openPickerIcon: (props) => {
-                            return <NiCalendar {...props} className={cn(props.className, "text-text-secondary")} />;
-                          },
-                          switchViewIcon: (props) => {
-                            return <NiChevronDownSmall {...props} className={cn(props.className, "text-text-secondary")} />;
-                          },
-                          leftArrowIcon: (props) => {
-                            return <NiChevronLeftSmall {...props} className={cn(props.className, "text-text-secondary")} />;
-                          },
-                          rightArrowIcon: (props) => {
-                            return <NiChevronRightSmall {...props} className={cn(props.className, "text-text-secondary")} />;
-                          },
-                          clearIcon: (props) => {
-                            return <NiCross {...props} className={cn(props.className, "text-text-secondary")} />;
-                          },
-                        }}
-                        slotProps={{
-                          textField: { size: "small", variant: "standard" },
-                          desktopPaper: { className: "outlined" },
-                          field: { clearable: true, onClear: () => setFilter(prev => ({ ...prev, date: null })) }
-                        }}
-                      />
-                    </LocalizationProvider>
-                  </FormControl>
+                <Grid container spacing={2} size={{xs: 12, md: 8, lg:6}}>
+                  <Grid size={6}>
+                    <FormControl variant="standard" fullWidth className="outlined mb-0">
+                      <FormLabel component="label">Tanggal</FormLabel>
+                      <LocalizationProvider dateAdapter={AdapterDayjs}>
+                        <DatePicker
+                          disabled={isLoading}
+                          value={filter.date_start}
+                          format="YYYY-MM-DD"
+                          className="mb-0"
+                          onChange={(value) => value !== null && setFilter(prev => ({...prev, date_start: value}))}
+                          slots={{
+                            openPickerIcon: (props) => {
+                              return <NiCalendar {...props} className={cn(props.className, "text-text-secondary")} />;
+                            },
+                            switchViewIcon: (props) => {
+                              return <NiChevronDownSmall {...props} className={cn(props.className, "text-text-secondary")} />;
+                            },
+                            leftArrowIcon: (props) => {
+                              return <NiChevronLeftSmall {...props} className={cn(props.className, "text-text-secondary")} />;
+                            },
+                            rightArrowIcon: (props) => {
+                              return <NiChevronRightSmall {...props} className={cn(props.className, "text-text-secondary")} />;
+                            },
+                            clearIcon: (props) => {
+                              return <NiCross {...props} className={cn(props.className, "text-text-secondary")} />;
+                            },
+                          }}
+                          slotProps={{
+                            textField: { size: "small", variant: "standard" },
+                            desktopPaper: { className: "outlined" },
+                            field: { clearable: true, onClear: () => setFilter(prev => ({ ...prev, date_start: null })) }
+                          }}
+                        />
+                      </LocalizationProvider>
+                    </FormControl>
+                  </Grid>
+                  <Grid size={6} className="flex justify-end items-end">
+                    <FormControl variant="standard" fullWidth className="outlined mb-0">
+                      <LocalizationProvider dateAdapter={AdapterDayjs}>
+                        <DatePicker
+                          disabled={isLoading}
+                          value={filter.date_end}
+                          format="YYYY-MM-DD"
+                          className="mb-0"
+                          onChange={(value) => value !== null && setFilter(prev => ({...prev, date_end: value}))}
+                          slots={{
+                            openPickerIcon: (props) => {
+                              return <NiCalendar {...props} className={cn(props.className, "text-text-secondary")} />;
+                            },
+                            switchViewIcon: (props) => {
+                              return <NiChevronDownSmall {...props} className={cn(props.className, "text-text-secondary")} />;
+                            },
+                            leftArrowIcon: (props) => {
+                              return <NiChevronLeftSmall {...props} className={cn(props.className, "text-text-secondary")} />;
+                            },
+                            rightArrowIcon: (props) => {
+                              return <NiChevronRightSmall {...props} className={cn(props.className, "text-text-secondary")} />;
+                            },
+                            clearIcon: (props) => {
+                              return <NiCross {...props} className={cn(props.className, "text-text-secondary")} />;
+                            },
+                          }}
+                          slotProps={{
+                            textField: { size: "small", variant: "standard" },
+                            desktopPaper: { className: "outlined" },
+                            field: { clearable: true, onClear: () => setFilter(prev => ({ ...prev, date_end: null })) }
+                          }}
+                        />
+                      </LocalizationProvider>
+                    </FormControl>
+                  </Grid>
                 </Grid>
                 <Grid size={{xs: 6, md: 4, lg:3}}>
                   <FormControl fullWidth size="small" variant="standard" className="outlined mb-0">
